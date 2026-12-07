@@ -1,0 +1,4 @@
+BAUTIZO BREStON - V10
+Copia los tres archivos y la carpeta assets completa dentro de una misma carpeta. Abre index.html con Live Server.
+El interior permanece fijo; se conserva el giro táctil de las fotos y la animación del sobre inicial. No hay botón de calendario ni indicador de versión visible.
+Para publicar en GitHub Pages, ajustar og:image a la URL pública absoluta de assets/preview.jpg.
