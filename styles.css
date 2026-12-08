@@ -240,3 +240,33 @@ button{cursor:pointer}
 .paper{padding-left:19px;padding-right:19px}
 }
 
+
+/* Demo: movimiento cinematográfico suave, exclusivamente en el retrato principal. */
+#invitation .portrait-wrap.photo-animate .portrait {
+  animation: portraitCinemaEntrance 1.8s cubic-bezier(.22,.61,.36,1) both;
+  transform-origin: center center;
+}
+#invitation .portrait-wrap.photo-animate .portrait img {
+  animation: portraitCinemaReveal 2.2s cubic-bezier(.22,.61,.36,1) both,
+             portraitCinemaDrift 13s ease-in-out 2.2s infinite;
+  transform-origin: 50% 44%;
+  will-change: transform;
+}
+@keyframes portraitCinemaEntrance {
+  0% { opacity: 0; transform: translateY(9px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes portraitCinemaReveal {
+  0% { transform: scale(1.08); }
+  100% { transform: scale(1.018); }
+}
+@keyframes portraitCinemaDrift {
+  0%, 100% { transform: scale(1.018) translate3d(0,0,0); }
+  50% { transform: scale(1.055) translate3d(2px,-2px,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #invitation .portrait-wrap.photo-animate .portrait,
+  #invitation .portrait-wrap.photo-animate .portrait img {
+    animation: none !important; transform: none !important; opacity: 1 !important;
+  }
+}
