@@ -294,3 +294,41 @@ button{cursor:pointer}
 .welcome .envelope.opening .letter {animation:premiumLetterExit 1.85s .48s both;}
 @keyframes premiumLetterExit {0%{transform:translateY(0);z-index:2;} 54%{transform:translateY(-111%);z-index:2;} 55%{transform:translateY(-111%);z-index:6;} 86%,100%{transform:translateY(-39%) rotate(-3deg) scale(1.025);z-index:6;box-shadow:0 12px 25px #42668155;}}
 @media(prefers-reduced-motion:reduce){.welcome .envelope{transform:none!important}.welcome .envelope.opening .flap{animation:premiumFlapLayer .95s steps(1,end) forwards!important}.welcome .envelope.opening .letter{animation:premiumLetterExit 1.85s .48s both!important}}
+
+
+/* V13: animación del retrato compatible con pantallas táctiles y Safari móvil.
+   Una sola animación continua, iniciada al mostrarse la invitación. */
+@media (max-width: 900px), (pointer: coarse) {
+  #invitation:not([hidden]) .hero .portrait {
+    -webkit-transform: none;
+    transform: none;
+    -webkit-animation: none;
+    animation: none;
+  }
+  #invitation:not([hidden]) .hero .portrait img {
+    -webkit-transform-origin: 50% 44%;
+    transform-origin: 50% 44%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-animation: portraitMobileCinema 8s ease-in-out infinite;
+    animation: portraitMobileCinema 8s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+@-webkit-keyframes portraitMobileCinema {
+  0%,100% { -webkit-transform: translate3d(0,0,0) scale(1.025); }
+  50% { -webkit-transform: translate3d(2px,-3px,0) scale(1.105); }
+}
+@keyframes portraitMobileCinema {
+  0%,100% { transform: translate3d(0,0,0) scale(1.025); }
+  50% { transform: translate3d(2px,-3px,0) scale(1.105); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #invitation:not([hidden]) .hero .portrait,
+  #invitation:not([hidden]) .hero .portrait img {
+    -webkit-animation: none !important;
+    animation: none !important;
+    -webkit-transform: none !important;
+    transform: none !important;
+  }
+}
