@@ -17,6 +17,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css?v=13">
+<style id="reminder-styles">
+#rsvp .reminder-option{margin:17px 0 6px;padding:13px 12px;background:linear-gradient(145deg,#f9fcff,#eaf3f9);border:1px solid #c3d6e2;border-radius:14px}
+#rsvp .reminder-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:0;line-height:1.45}
+#rsvp #reminder-opt-in{appearance:auto;-webkit-appearance:checkbox;width:19px;height:19px;min-height:19px;flex:0 0 19px;margin:2px 0 0;padding:0;accent-color:#638fab;cursor:pointer}
+#rsvp .reminder-optional{font-weight:400;color:var(--muted)}
+#rsvp #reminder-help{display:block;margin:8px 0 0 29px;line-height:1.45;font-size:.72rem}
+</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -251,6 +258,13 @@
 <option value="yes">Sí, asistiré con mucho cariño</option>
 <option value="no">No podré asistir</option>
 </select>
+<div class="reminder-option">
+<label for="reminder-opt-in" class="reminder-label">
+<input type="checkbox" id="reminder-opt-in" aria-describedby="reminder-help">
+<span>Deseo recibir recordatorios del evento por WhatsApp. <span class="reminder-optional">(Opcional)</span></span>
+</label>
+<small id="reminder-help">Función de ejemplo. Si marcas la casilla, tu mensaje incluirá tu autorización. Los recordatorios automáticos aún no están habilitados.</small>
+</div>
 <button class="btn whatsapp" type="submit"> <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 <path d="M21 11.7a9 9 0 0 1-9 9c-1.5 0-3-.4-4.3-1.1L3 21l1.4-4.5A9 9 0 1 1 21 11.7Z"/>
 <path d="M9 7c-3 1 1 8 5 9 2 1 3-1 3-2l-3-2-1 1c-2-1-3-2-3-4l1-1-2-1Z"/>
@@ -271,7 +285,7 @@
 <small>Creamos recuerdos, celebramos momentos.</small>
 </footer>
 </main>
-<script src="app.js?v=11">
+<script src="app.js?v=12">
 </script>
 </body>
 </html>
